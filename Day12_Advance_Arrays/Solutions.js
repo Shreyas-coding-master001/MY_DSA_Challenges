@@ -35,6 +35,22 @@ function mergeArrays(arr1, m, arr2, n) {
 
 }
 
-console.log(merge([-1,0,1,1,0,0,0,0,0], 4, [-1,0,2,2,3], 5));
+/**
+ * 26. Remove Duplicates from Sorted Array
+ * @link https://leetcode.com/problems/remove-duplicates-from-sorted-array/description/
+ * @param {number[]} nums
+ * @return {number}
+ */
+var removeDuplicates = function(nums) {
+    let count = 0;
 
-module.exports = { mergeArrays };
+    for(let i=1; i< nums.length; i++) {
+        if(nums[i] > nums[count])  nums[++count] = nums[i];
+    }
+
+    return count+1;
+};
+
+console.log(removeDuplicates([0,0,1,1,1,2,2,3,3,4]));
+
+module.exports = { mergeArrays, removeDuplicates };

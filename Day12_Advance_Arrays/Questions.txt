@@ -3,3 +3,6 @@ Link : https://leetcode.com/problems/merge-sorted-array/description/
 
 Q2] 26. Remove Duplicates from Sorted Array
 link : https://leetcode.com/problems/remove-duplicates-from-sorted-array/description/
+
+Q3] 1089. Duplicate Zeros
+link:  https://leetcode.com/problems/duplicate-zeros/description/

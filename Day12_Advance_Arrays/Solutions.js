@@ -51,6 +51,64 @@ var removeDuplicates = function(nums) {
     return count+1;
 };
 
-console.log(removeDuplicates([0,0,1,1,1,2,2,3,3,4]));
+/**
+ * 1089. Duplicate Zeros
+ * @link https://leetcode.com/problems/duplicate-zeros/
+ * @param {number[]} arr
+ * @return {void} Do not return anything, modify arr in-place instead.
+ * Time : O(n + n) => O(2n) => O(n)
+ */
+var duplicateZeros0 = function(arr) {
+    let dummyArr = [];
 
-module.exports = { mergeArrays, removeDuplicates };
+    for(let i=0; i< arr.length; i++) {
+        if(arr[i-1] === 0 && i !== 0) {
+            dummyArr.push(arr[i]);
+            arr[i] = null;
+        }
+        else if(dummyArr.length !== 0) {
+            dummyArr.push(arr[i]);
+            let ele = dummyArr.shift();
+            arr[i] = ele;
+        }   
+        
+    }
+
+    for(let i=0; i< arr.length; i++) {
+        if(arr[i] === null ) arr[i] = 0;
+    }
+
+    // return arr;
+};
+
+//Better Solution Logic 
+function duplicateZeros(arr) {
+    // Write your code here
+    let i= arr.length - 1,
+    j = arr.length - 1;
+    
+    for(let k=0; k < arr.length; k++) {
+        if(arr[k] === 0) j++;
+    }
+    
+    while(j > i) {
+        
+        if(arr[i] === 0) {
+            if(j <= arr.length - 1) arr[j] = 0;
+            j--;
+        }
+
+        if(j <= arr.length - 1) {
+            arr[j] = arr[i];
+        }
+        j--;
+        i--;
+    }
+    
+    return arr;
+}
+
+console.log(duplicateZeros([1,0,2,3,0,4,5,0]));
+
+
+module.exports = { mergeArrays, removeDuplicates, duplicateZeros };

@@ -108,7 +108,26 @@ function duplicateZeros(arr) {
     return arr;
 }
 
-console.log(duplicateZeros([1,0,2,3,0,4,5,0]));
+/**
+ * 283. Move Zeroes
+ * @link https://leetcode.com/problems/move-zeroes/
+ * @param {number[]} nums
+ * @return {void} Do not return anything, modify nums in-place instead.
+ */
+var moveZeroes = function(nums) {
+    let count = 0;
 
+    for(let i=0; i< nums.length; i++) {
+        if(nums[i] !== 0)  nums[count++] = nums[i];
+    }
+
+    while(count < nums.length) {
+        nums[count++] = 0;
+    }
+    
+    // return nums;
+};
+
+console.log(moveZeroes([0]));
 
 module.exports = { mergeArrays, removeDuplicates, duplicateZeros };

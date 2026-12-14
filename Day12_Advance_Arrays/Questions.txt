@@ -6,3 +6,10 @@ link : https://leetcode.com/problems/remove-duplicates-from-sorted-array/descrip
 
 Q3] 1089. Duplicate Zeros
 link:  https://leetcode.com/problems/duplicate-zeros/description/
+
+Q4]283. Move Zeroes
+Link: https://leetcode.com/problems/move-zeroes/description
+
+Q5]53. Maximum Subarray
+link : https://leetcode.com/problems/maximum-subarray/description/
+hint: Use 'kadane's algorithm' Search on internet and then try

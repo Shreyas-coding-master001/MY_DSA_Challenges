@@ -128,6 +128,44 @@ var moveZeroes = function(nums) {
     // return nums;
 };
 
-console.log(moveZeroes([0]));
+/**
+ * 53. Maximum Subarray
+ * @link https://leetcode.com/problems/maximum-subarray/description/
+ * @param {number[]} nums
+ * @return {number}
+ */
+var maxSubArray = function(nums) {
+    let AddSubstring = 0, max = null, lowestNegative = null;
+
+    for(let i=0; i< nums.length; i++) {
+        AddSubstring += nums[i];
+
+        if(AddSubstring < 0) {
+            if(lowestNegative < nums[i] || lowestNegative === null) lowestNegative = nums[i];
+    
+            AddSubstring = 0;
+        }
+
+        if(max < AddSubstring || (max === null && nums[i] >= 0)) max = AddSubstring;
+    }
+    
+    if(max === null && lowestNegative !== null) max = lowestNegative;
+
+    return max;
+};
+
+//Better Approach
+// var maxSubArray = function(nums) {
+//     let current = nums[0], max = nums[0];
+
+//     for(let i=1; i< nums.length; i++) {
+//         current = Math.max(nums[i], current+nums[i]);
+//         max = Math.max(max, current);
+//     }
+
+//     return max;
+// };
+
+console.log(maxSubArray([-2,1,-3,4,-1,2,1,-5,4]));
 
 module.exports = { mergeArrays, removeDuplicates, duplicateZeros };

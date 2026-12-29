@@ -166,6 +166,157 @@ var maxSubArray = function(nums) {
 //     return max;
 // };
 
-console.log(maxSubArray([-2,1,-3,4,-1,2,1,-5,4]));
+/**
+ * 169. Majority Element 
+ * @link https://leetcode.com/problems/majority-element/
+ * @param {number[]} nums
+ * @return {number}
+ * This is brute force technique
+ */
+var majorityElement = function(nums) {
+    let map = new Map();
+    let max = 0, count = null, maxNo = nums[0];
 
-module.exports = { mergeArrays, removeDuplicates, duplicateZeros };
+    for(let ditto of nums) {
+        count = map.get(ditto) || 0;
+        
+        if(map.has(ditto)) map.set(ditto, count + 1); 
+        else map.set(ditto, 1);
+
+        if(count > max) {
+            max = count;
+            maxNo = ditto;
+        }
+    }
+
+    return maxNo;
+};
+
+//Best Approach
+var majorityElement = function(nums) {
+    let max = nums[0], count = null;
+    
+    for(let ditto of nums) {
+        if(count === 0) max = ditto;
+
+        if(ditto === max) count++;
+        else count--;
+    }
+
+    // if(count === 0) max = nums[nums.length - 1];        //For [2,1,2,1,2,3] will not work
+ 
+    return max;
+};
+
+
+/**
+ * 121. Best Time to Buy and Sell Stock
+ * @link https://leetcode.com/problems/best-time-to-buy-and-sell-stock/
+ * @param {number[]} prices
+ * @return {number}
+ */
+var maxProfit = function(prices) {
+    let buy=prices[0], sell=0, ans = 0;
+    for(let i=1; i< prices.length; i++) {
+        if(buy > prices[i]) {
+            buy = prices[i];
+            sell = 0;
+        }
+        else if(sell < prices[i] ) sell = prices[i];
+
+        if(ans < sell - buy) ans = sell - buy;
+    }
+    if(ans > 0) return ans;
+    return 0;
+};
+
+/**
+ * @link https://leetcode.com/problems/sort-colors/
+ * @param {number[]} nums
+ * @return {void} Do not return anything, modify nums in-place instead.
+ */
+var sortColors = function(nums) {
+    let start = 0, end= nums.length - 1;
+    let i=0
+    while(start < end && i <= end){
+        if(nums[i] == 0) {
+            let temp = nums[i];
+            nums[i] = nums[start];
+            nums[start++] = temp;
+        }else if(nums[i] == 2){
+            let temp = nums[i];
+            nums[i] = nums[end];
+            nums[end--] = temp;
+            continue;
+        }
+        
+        i++;
+    }
+
+    return nums;
+};
+
+/**
+ * 42. Trapping Rain Water
+ * @link https://leetcode.com/problems/trapping-rain-water/description/
+ * @param {number[]} height
+ * @return {number}
+ */
+
+/**
+ * Calculate how much rain water can be trapped.
+ * @param {number[]} height - Elevation map
+ * @return {number}
+ */
+var trap = function(height) {
+    
+};
+
+//Both TimeLimit Exceeded in LeetCode: OtherWise Proper
+function trapT(height) {
+    // Write your code here
+    let maxHeight = Math.max(...height), trapWater = 0, i = 1, previousBlock = null, count = 0;
+
+    while(maxHeight >= i) {
+        for(let j=0; j< height.length; j++) {
+            let Possible =  height[j] - i;
+
+            if(Possible >= 0) {
+                if(previousBlock !== null && count !== 0) {
+                    trapWater += count;
+                    count = 0;
+                }
+                previousBlock = j;
+            }else if(previousBlock !== null) count++;
+        }
+
+        previousBlock = null;
+        count=0;
+        i++;
+    }
+
+    return trapWater;
+    
+}
+var trapT = function(height) {
+        let trapWater = 0;
+
+        for(let i=0; i < height.length; i++) {
+            let leftMax = height[i], rightMax = height[i], j=i, k=i;
+            while(j >=0 || k < height.length) {
+                if(leftMax < height[j]) leftMax = height[j];
+                if(rightMax < height[k]) rightMax = height[k];
+
+                if(j >= 0) j--;
+                if(k <= height.length - 1) k++;
+            }
+            
+            trapWater += Math.min(leftMax, rightMax) - height[i];
+        }
+
+        return trapWater;
+};
+
+console.log(trap([4,2,0,3,2,5])); 
+
+module.exports = { mergeArrays, removeDuplicates, duplicateZeros, trap };

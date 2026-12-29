@@ -13,3 +13,17 @@ Link: https://leetcode.com/problems/move-zeroes/description
 Q5]53. Maximum Subarray
 link : https://leetcode.com/problems/maximum-subarray/description/
 hint: Use 'kadane's algorithm' Search on internet and then try
+
+Q6]169. Majority Element
+Link: https://leetcode.com/problems/majority-element/description/
+hint: Read about Boyer-Moore Voting Algorithm
+
+Q7]121. Best Time to Buy and Sell Stock
+Link: https://leetcode.com/problems/best-time-to-buy-and-sell-stock/description/
+
+Q7]75. Sort Colors
+Link: https://leetcode.com/problems/sort-colors/
+hint: Read about Dutch National Flag Algorithm
+
+Q8]42. Trapping Rain Water
+Link: https://leetcode.com/problems/trapping-rain-water/description/

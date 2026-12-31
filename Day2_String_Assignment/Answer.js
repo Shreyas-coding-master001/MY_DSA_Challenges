@@ -368,6 +368,5 @@ class Solution {
         return reverseword;
     }
 }
-    
 
 module.exports = { countAsterisks, Solution };

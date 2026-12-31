@@ -269,10 +269,73 @@ var sortColors = function(nums) {
  * @return {number}
  */
 var trap = function(height) {
+    let leftMax = height[0], rightMax = height[height.length - 1],
+    left=0, right=height.length-1, trapWater = 0;
+
+    while(left <= right) {
+        leftMax = Math.max(leftMax, height[left]);
+        rightMax = Math.max(rightMax, height[right]);
+
+        if(leftMax < rightMax) trapWater += leftMax - height[left++];
+        else trapWater += rightMax - height[right--];
+    }
+
+    return trapWater;
     
 };
 
+//Another One Method
+var trap1 = function(height) {
+    let left = [], right = [], 
+    leftMax = height[0], rightMax = height[height.length - 1];
+
+    let trapWater = 0;
+
+    for(let i=0; i< height.length; i++) {
+        if(height[i] > leftMax ) {
+            leftMax = height[i];
+        }
+
+        left.push(leftMax);
+    }
+
+    for(let i= height.length-1; i >= 0; i--) {
+        if(height[i] > rightMax) {
+            rightMax = height[i];
+        }
+
+        right.unshift(rightMax);
+    }
+
+
+    for(let i=0; i< height.length; i++) {
+        trapWater += (Math.min(left[i], right[i]) - height[i]);
+    }
+
+    return trapWater;
+};
+
 //Both TimeLimit Exceeded in LeetCode: OtherWise Proper
+//From Columns check each
+var trapT = function(height) {
+        let trapWater = 0;
+
+        for(let i=0; i < height.length; i++) {
+            let leftMax = height[i], rightMax = height[i], j=i, k=i;
+            while(j >=0 || k < height.length) {
+                if(leftMax < height[j]) leftMax = height[j];
+                if(rightMax < height[k]) rightMax = height[k];
+
+                if(j >= 0) j--;
+                if(k <= height.length - 1) k++;
+            }
+            
+            trapWater += Math.min(leftMax, rightMax) - height[i];
+        }
+
+        return trapWater;
+};
+//From Rows check each
 function trapT(height) {
     // Write your code here
     let maxHeight = Math.max(...height), trapWater = 0, i = 1, previousBlock = null, count = 0;
@@ -298,25 +361,32 @@ function trapT(height) {
     return trapWater;
     
 }
-var trapT = function(height) {
-        let trapWater = 0;
 
-        for(let i=0; i < height.length; i++) {
-            let leftMax = height[i], rightMax = height[i], j=i, k=i;
-            while(j >=0 || k < height.length) {
-                if(leftMax < height[j]) leftMax = height[j];
-                if(rightMax < height[k]) rightMax = height[k];
 
-                if(j >= 0) j--;
-                if(k <= height.length - 1) k++;
-            }
-            
-            trapWater += Math.min(leftMax, rightMax) - height[i];
+/**
+ * @link https://leetcode.com/problems/container-with-most-water/
+ * @param {number[]} height
+ * @return {number}
+ */
+var maxArea = function(height) {
+    let leftMax = 0, rightMax = height.length-1, waterMax = 0;
+    while(leftMax <= rightMax) {
+        let waterHeight;
+        if(height[leftMax] < height[rightMax]){
+            waterHeight= height[leftMax] * (rightMax-leftMax);
+            leftMax++;
+        }
+        else {
+            waterHeight= height[rightMax] * (rightMax-leftMax);
+            rightMax--;
         }
 
-        return trapWater;
+        waterMax = Math.max(waterHeight, waterMax);
+    }
+
+    return waterMax;
 };
 
-console.log(trap([4,2,0,3,2,5])); 
+console.log(maxArea([1,8,6,2,5,4,8,3,7])); 
 
 module.exports = { mergeArrays, removeDuplicates, duplicateZeros, trap };
